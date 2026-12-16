@@ -6,6 +6,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/agent-monitor-besclients/releases).
 
+## [v2.9.2] - 2026-12-15
+
+Dashboard 2.9.2 and Health Agent 2.9.0.3. The DMZ Forwarder stays at 2.8.0.
+
+### Added
+- **Choose the dashboard's web port.** The installer asks for the port and
+  suggests a free one when 443 is taken. Administration > System Settings >
+  Dashboard Port changes it later. The dashboard answers on both ports until
+  you confirm from the new one. Agents and forwarders still report on
+  TCP/31313.
+- **Move endpoints to another tenant.** Administrators can move one endpoint
+  or many at once. With Health Agent 2.9.0.3, nothing has to be done on the
+  endpoint.
+- **Endpoints follow their BES Client to a new BigFix environment.** The agent
+  asks for the move with a signed request. Previously the endpoint stopped
+  reporting.
+- **Remove empty tenants.** Administrators can remove a tenant that has no
+  endpoints and no forwarders. The dashboard also removes tenants that stay
+  empty for 30 days. Set Remove Empty Tenants After to 0 to turn this off.
+
+### Fixed
+- **BES Client version is correct right after an upgrade (Windows).** The
+  dashboard showed the old version until the next day.
+- **Endpoints without a masthead keep reporting.** They went silent before and
+  now report as unhealthy.
+- **A refused enrollment no longer creates an empty tenant.**
+- **Endpoints moved between tenants earlier are in the right groups.** The
+  upgrade corrects their group memberships.
+- **The agent package import window shows the release packages** (`.zip` and
+  `.tar.gz`).
+
 ## [v2.9.1] - 2026-11-19
 
 Dashboard 2.9.1 and Health Agent 2.9.0.1. The DMZ Forwarder stays at 2.8.0.

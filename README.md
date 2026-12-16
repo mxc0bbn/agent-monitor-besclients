@@ -122,9 +122,10 @@ Agent Monitor has three components:
    isolated network segments (for example, a DMZ) to the dashboard over the
    machine-plane port.
 
-The operator web interface is served over HTTPS on 443. Agent and forwarder
-traffic use a separate, dedicated machine-plane port (tcp/31313), so endpoint
-reporting and human web access never share a surface.
+The operator web interface is served over HTTPS on port 443 by default, or on
+another port you choose. Agent and forwarder traffic use a separate, dedicated
+machine-plane port (tcp/31313), so endpoint reporting and human web access never
+share a surface.
 
 | Layer | Technology |
 |---|---|
