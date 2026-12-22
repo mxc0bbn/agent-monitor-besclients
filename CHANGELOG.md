@@ -6,6 +6,66 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/agent-monitor-besclients/releases).
 
+## [v2.9.5] - 2026-12-22
+
+Dashboard 2.9.5. The Health Agent stays at 2.9.0.3 and the DMZ Forwarder at
+2.8.0.
+
+### Added
+- **Troubleshooting page.** Administration > Logs > Troubleshooting shows the
+  Server Status checks, why each service last stopped, and shortcuts to the
+  pages that explain a problem.
+- **Support bundle.** One zip file with recent logs, service starts and stops,
+  operating settings and system details. Passwords, tokens, keys and BigFix
+  server addresses are removed.
+- **Automatic backups.** Every day, every week or every month, with a number
+  of automatic backups to keep.
+- **Summary email.** A daily, weekly or monthly summary of endpoint health,
+  alerts and server health, and a Send Now button.
+- **Check for Update.** The About page asks GitHub for the newest public
+  release when you click Check Now, or every 30 days if you turn that on.
+  Nothing about your installation is sent.
+- **Application Log shows both services, with a date range** and an option to
+  hide routine web requests.
+- **Memory and Report storage lines in Server Status.**
+
+### Changed
+- **A restore builds a new database, checks it, and only then puts it in
+  place.** A file that cannot be restored leaves the current database as it
+  was.
+- **A backup file is read as data.** Only table rows and sequence values are
+  taken from it.
+- **Backups and migration files from earlier versions restore into the
+  current schema.**
+- **One backup or restore at a time.**
+
+### Fixed
+- **Storage for heartbeats and diagnostic reports is prepared automatically.**
+  Earlier versions prepared 12 months at install or upgrade and nothing
+  afterwards.
+- **The Audit Log PDF export works with any text in the log.**
+- **Replace Certificate accepts EC certificates,** and gives clear messages for
+  a key with a password and for an expired certificate.
+- **A date filter that is not a date gets a clear message.**
+- **Tenant names in the OS Distribution pop-up wrap between words.**
+- **Interface hints name the pages and actions that exist.**
+- **More Audit Log filter entries** for tenant moves, tenant removals and
+  failed password confirmations.
+
+### Security
+- **Backups, restores and migration imports run with the dashboard's own
+  database account.** The sudo rule for database tools is removed.
+- **The dashboard and scheduler services run with operating system limits.**
+- **The schema file is part of the integrity check.**
+- **Content Security Policy** on the web interface.
+- **Migration export asks for your account password.**
+- **Changing the mail server or the database server needs its password typed
+  again.**
+- **Settings refuse line breaks and control characters.**
+- **Certificate replacement checks the pair first** and keeps copies of
+  replaced certificates in a folder that only root can read.
+- **Notification emails and CSV exports treat all text as text.**
+
 ## [v2.9.2] - 2026-12-15
 
 Dashboard 2.9.2 and Health Agent 2.9.0.3. The DMZ Forwarder stays at 2.8.0.

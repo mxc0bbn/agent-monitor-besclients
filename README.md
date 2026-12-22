@@ -67,9 +67,17 @@ no telemetry.
   distributed files.
 - **Audit Log**: Full audit trail of administrative actions with CSV and PDF
   export.
-- **Backup and Restore**: Database backup and restore from the web interface.
+- **Backup and Restore**: Database backup and restore from the web interface,
+  with automatic backups on a schedule. A restore is checked before it replaces
+  the current database.
 - **Performance and Health Monitoring**: Built-in performance page and a system
   health view covering database, disk, and memory.
+- **Troubleshooting and Support Bundle**: One page with the server checks and
+  the reason each service last stopped, and a support bundle with secrets
+  removed.
+- **Summary Email**: A daily, weekly or monthly summary of endpoint health,
+  alerts and server health.
+- **Check for Update**: See from the About page whether a newer release exists.
 - **Dark and Light Themes.**
 
 ---
